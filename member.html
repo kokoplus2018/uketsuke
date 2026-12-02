@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>KOKOSHOP メンバーページ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF1EC; --surface:#FFFFFF; --surface-2:#F6F8F5; --ink:#1D2925; --muted:#65706B; --line:#D3DAD4;
+  --pine:#2D5A4B; --pine-ink:#FFFFFF; --pine-soft:#DCE8E0; --pine-text:#245043;
+  --walnut:#85552F; --walnut-soft:#F2E8DD;
+  --danger:#B03C32; --danger-soft:#F7E2DF;
+  --num:"Barlow Condensed","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;
+  --jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131917; --surface:#1C2421; --surface-2:#18201D; --ink:#E5EBE8; --muted:#97A39D; --line:#2E3934;
+    --pine:#3D7564; --pine-ink:#FFFFFF; --pine-soft:#22382F; --pine-text:#8FCFB8;
+    --walnut:#D9A676; --walnut-soft:#2E251D;
+    --danger:#E0786D; --danger-soft:#3A2220;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131917; --surface:#1C2421; --surface-2:#18201D; --ink:#E5EBE8; --muted:#97A39D; --line:#2E3934;
+  --pine:#3D7564; --pine-ink:#FFFFFF; --pine-soft:#22382F; --pine-text:#8FCFB8;
+  --walnut:#D9A676; --walnut-soft:#2E251D;
+  --danger:#E0786D; --danger-soft:#3A2220;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--jp);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.head b{font-size:15px;letter-spacing:.06em}
+.head span{font-size:13px;color:var(--muted)}
+h1{font-size:26px;margin:6px 0 16px;line-height:1.3}
+h1 small{font-size:15px;color:var(--muted);font-weight:500;margin-left:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h2 small{font-size:13px;color:var(--muted);font-weight:500}
+.big{display:flex;justify-content:space-between;align-items:baseline;background:var(--walnut-soft);border-radius:12px;padding:12px 14px;margin:10px 0 4px}
+.big span{font-size:14px}
+.big strong{font-family:var(--num);font-size:34px;line-height:1;color:var(--walnut);font-variant-numeric:tabular-nums}
+.big strong small{font-family:var(--jp);font-size:15px;margin-left:2px}
+.rows{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px;margin:8px 0 0}
+.rows .v{text-align:right;font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:3.2em 1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.list li:last-child{border-bottom:0}
+.list .d{color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.list .a{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.list .sub{display:block;font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;margin-left:6px;background:var(--pine-soft);color:var(--pine-text);vertical-align:1px}
+.hint{font-size:13px;color:var(--muted);margin:8px 0 0}
+.none{color:var(--muted);font-size:15px;margin:4px 0}
+.fee{padding:10px 0;border-top:1px solid var(--line)}
+.fee:first-of-type{border-top:0;padding-top:0}
+.fee-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fee-h b{font-size:16px}
+.fee-h span{font-size:14px;color:var(--muted)}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.m{border-radius:10px;padding:6px 0;text-align:center;font-size:13px;line-height:1.3;border:1px solid var(--line);background:var(--surface-2);color:var(--muted)}
+.m b{display:block;font-size:12px;font-weight:600}
+.m.ok{background:var(--pine-soft);border-color:transparent;color:var(--pine-text)}
+.m.ng{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
+.alert{background:var(--danger-soft);color:var(--danger);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary .s1{font-size:15px}
+summary .s1 small{display:block;font-size:12px;color:var(--muted)}
+summary .s2{font-variant-numeric:tabular-nums;font-weight:700;color:var(--walnut)}
+details .rows{margin:8px 0 4px;padding:10px 12px;background:var(--surface-2);border-radius:10px}
+.yr{display:flex;align-items:center;gap:10px}
+.yr button{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:2px 10px;font-size:14px;color:var(--ink)}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.8}
+.foot a{color:var(--pine-text)}
+.reload{display:block;margin:14px auto 0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 18px;font-size:15px;color:var(--ink)}
+.msg{text-align:center;padding:60px 16px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><b>KOKO PLUS</b><span>KOKOSHOP メンバーページ</span></div>
+  <div id="app"><div class="msg">読み込み中です…</div></div>
+</div>
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbzPAhz7Y9tarTn3wgTSmjYNReyPDPDqyDuPhdjax4nF1WVwmqTSIZpo2pnp95pc_Q0/exec";
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yen = n => Number(n || 0).toLocaleString("ja-JP");
+const pad = n => String(n).padStart(2, "0");
+const md = ms => { const d = new Date(ms); return (d.getMonth()+1) + "/" + d.getDate(); };
+const ymd = ms => { const d = new Date(ms); return d.getFullYear() + "年" + (d.getMonth()+1) + "月" + d.getDate() + "日"; };
+const ymNow = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth()+1); };
+const ymAdd = (ym, n) => { const [y, m] = ym.split("-").map(Number); const d = new Date(y, m - 1 + n, 1); return d.getFullYear() + "-" + pad(d.getMonth()+1); };
+const ymLabel = ym => Number(ym.slice(5)) + "月";
+const TYPE_LABEL = {"月会費":"月会費", "レンタルボックス":"レンタルボックス", "住所利用":"ネットショップ等住所利用", "キッチン":"キッチン（月）"};
+let D = null, year = new Date().getFullYear();
+
+function unpaid(f){
+  const paid = {}; f.paid.forEach(p => { paid[p.ym] = p.how; });
+  const cur = ymNow(); let start = D.start || (f.paid[0] && f.paid[0].ym) || cur;
+  // 年会費だけの人：次の更新月が来て、まだ払っていないときだけ未払い
+  if(f.yearFee && !f.fee){ const last = f.paid.length ? f.paid[f.paid.length - 1].ym : ""; const due = last ? ymAdd(last, 1) : start; return {paid, out: due <= cur ? [due] : [], yearly: true, due}; }
+  const out = []; for(let ym = start, i = 0; ym <= cur && i < 36; ym = ymAdd(ym, 1), i++) if(!paid[ym]) out.push(ym);
+  return {paid, out};
+}
+function render(){
+  if(!D || !D.ok){
+    $("#app").innerHTML = '<div class="msg">このアドレスでは表示できません。<br>お手数ですが、お店にお問い合わせください。</div>';
+    return;
+  }
+  let h = '<h1>' + esc(D.name) + '<small>さん</small></h1>';
+
+  // 委託販売（まだ精算していない分）
+  h += '<section class="card"><h2>委託販売<small>まだ精算していない分</small></h2>';
+  if(D.items.length){
+    h += '<ul class="list">' + D.items.map(x => '<li><span class="d">' + md(x.at) + '</span><span>' + esc(x.memo || "商品")
+      + (x.k ? '<span class="tag">' + esc(x.k) + '</span>' : '')
+      + (x.dc ? '<span class="sub">当店負担のお値引きで販売しました（お返しは定価どおりです）</span>' : '')
+      + (x.dm ? '<span class="sub">作家さん負担の値引き ' + yen(x.dm) + '円引き（定価 ' + yen(x.amount + x.dm + (x.dc || 0)) + '円）</span>' : '')
+      + '</span><span class="a">' + yen(x.amount + (x.dc || 0)) + '円</span></li>').join("") + '</ul>';
+    const dcAll = D.items.reduce((a, x) => a + (x.dc || 0), 0);   // 当店負担の値引きは、メンバーさんには定価で売れたものとして見せる
+    h += '<div class="rows"><span>売れた合計（' + D.items.length + '件）</span><span class="v">' + yen(D.total + dcAll) + '円</span>'
+      + '<span>手数料（見込み）</span><span class="v">−' + yen(D.feeF + D.feeG + dcAll) + '円</span></div>';
+    h += '<div class="big"><span>お返しの見込み</span><strong>' + yen(D.refund) + '<small>円</small></strong></div>';
+    h += '<p class="hint">金額は見込みです。手数料と会費の差し引きは、精算のときに確定します。</p>';
+  } else {
+    h += '<p class="none">いまは、まだ精算していない売上はありません。</p>';
+  }
+  h += '</section>';
+
+  // 会費
+  if(D.fees.length){
+    h += '<section class="card"><h2>会費のお支払い<span class="yr"><button data-y="-1" aria-label="前の年">‹</button><small>' + year + '年</small><button data-y="1" aria-label="次の年">›</button></span></h2>';
+    const cur = ymNow();
+    D.fees.forEach(f => {
+      const u = unpaid(f);
+      const amt = f.fee ? yen(f.fee) + '円／月' : (f.yearFee ? yen(f.yearFee) + '円／年' : '');
+      h += '<div class="fee"><div class="fee-h"><b>' + esc(f.t === "月会費" && !f.fee && f.yearFee ? "年会費" : (TYPE_LABEL[f.t] || f.t)) + '</b><span>' + amt + '</span></div><div class="months">';
+      for(let i = 1; i <= 12; i++){
+        const ym = year + "-" + pad(i);
+        const cls = u.paid[ym] ? "m ok" : (u.out.indexOf(ym) >= 0 ? "m ng" : "m");
+        const st = u.paid[ym] ? "済" : (u.out.indexOf(ym) >= 0 ? "未" : (ym > cur ? "" : "－"));
+        h += '<div class="' + cls + '"><b>' + i + '月</b>' + (st || '&nbsp;') + '</div>';
+      }
+      if(f.yearFee && !f.fee){ const last = f.paid.length ? f.paid[f.paid.length - 1].ym : ""; const nx = last ? ymAdd(last, 1) : (D.start || ymNow());
+        h += '</div><p class="hint" style="margin-top:8px">次の更新：<b>' + nx.slice(0,4) + '年' + ymLabel(nx) + '</b>（年会費 ' + yen(f.yearFee) + '円）</p>'; h += '<div>'; }
+      h += '</div>' + (u.yearly && u.out.length ? '<div class="alert">年会費のお支払いをお願いします（' + u.due.slice(0,4) + '年' + ymLabel(u.due) + 'からの1年分）</div>' : !u.yearly && u.out.length ? '<div class="alert">まだのお支払い：' + u.out.map(ym => (ym.slice(0,4) !== String(new Date().getFullYear()) ? ym.slice(0,4) + "年" : "") + ymLabel(ym)).join("・") + '分</div>' : '') + '</div>';
+    });
+    h += '<p class="hint">「済」はお支払いいただいた月、「未」はまだの月です。精算のときに差し引くこともできます。</p></section>';
+  }
+
+  // 精算の記録
+  h += '<section class="card"><h2>精算の記録<small>' + (D.settles.length ? '新しい順' : '') + '</small></h2>';
+  if(D.settles.length){
+    h += D.settles.map(s => {
+      const dcS = (s.lines || []).reduce((a, l) => a + (l.dc || 0), 0), fee = s.feeF + s.feeG + dcS;
+      return '<details><summary><span class="s1">' + ymd(s.at) + '<small>対象 ' + esc(s.period) + '（' + s.count + '件）・' + (s.method === "現金" ? "現金" : "振込") + '</small></span><span class="s2">' + yen(s.refund) + '円</span></summary>'
+        + (s.lines.length ? '<ul class="list">' + s.lines.map(l => '<li><span class="d">' + md(l.at) + '</span><span>' + esc(l.memo || "商品") + (l.dc ? '<span class="sub">当店負担のお値引きで販売しました（お返しは定価どおりです）</span>' : '') + (l.dm ? '<span class="sub">作家さん負担の値引き ' + yen(l.dm) + '円引き</span>' : '') + '</span><span class="a">' + yen(l.amount + (l.dc || 0)) + '円</span></li>').join("") + '</ul>' : '')
+        + '<div class="rows"><span>売れた合計</span><span class="v">' + yen(s.total + dcS) + '円</span><span>手数料</span><span class="v">−' + yen(fee) + '円</span>'
+        + (s.monthly ? '<span>会費の差し引き</span><span class="v">−' + yen(s.monthly) + '円</span>' : '')
+        + '<span><b>お返しした額</b></span><span class="v"><b>' + yen(s.refund) + '円</b></span></div></details>';
+    }).join("");
+  } else {
+    h += '<p class="none">まだ精算の記録はありません。</p>';
+  }
+  h += '</section>';
+
+  const shop = String(D.shopInfo || "KOKO PLUS").split(/[／\/\n]/).map(x => x.trim()).filter(Boolean);
+  h += '<button class="reload" data-reload="1">最新の内容にする</button>';
+  h += '<div class="foot">' + new Date(D.now).getHours() + ':' + pad(new Date(D.now).getMinutes()) + ' 時点の内容です<br>' + shop.map(esc).join('<br>')
+    + (D.lineUrl ? '<br><a href="' + esc(D.lineUrl) + '" target="_blank" rel="noopener">わからないことは公式LINEへ</a>' : '') + '</div>';
+  $("#app").innerHTML = h;
+}
+function load(){
+  const k = new URLSearchParams(location.search).get("k") || "";
+  if(!/^[A-Za-z0-9]{16,40}$/.test(k)){ D = {ok:false}; render(); return; }
+  fetch(GAS_URL + "?api=mem&k=" + encodeURIComponent(k), {credentials:"omit", cache:"no-store"})
+    .then(r => r.json()).then(r => { D = r; render(); })
+    .catch(() => { $("#app").innerHTML = '<div class="msg">読み込めませんでした。電波のよいところで、もう一度開いてください。<br><button class="reload" data-reload="1">もう一度読み込む</button></div>'; });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.reload){ $("#app").innerHTML = '<div class="msg">読み込み中です…</div>'; load(); }
+  if(b.dataset.y){ year += Number(b.dataset.y); render(); }
+});
+load();
+</script>
+</body>
+</html>
